@@ -3,6 +3,7 @@ import {
   CANVAS_HEIGHT,
   TOP_TEXT_AREA_HEIGHT,
   DIVIDER_WIDTH,
+  MAX_PARTS_NO_DUPLICATION,
 } from '../constants'
 import { getFontSizeToFit, drawTextWithStroke } from './textUtils'
 
@@ -132,9 +133,40 @@ export function drawCanvas(
     drawTopTextArea(ctx, topText)
   }
 
+
   const imgs = getImages()
-  for (let i = 0; i < count; i++) {
-    const img = imgs[imageNums[i]]
+  const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
+  const centreal_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 - 1 // 4
+
+  const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
+
+  for (let i = 0; i < count_no_dup; i++) {
+
+    let img = null
+
+    if ( duplications_count > 0 && i = centreal_img_idx ) {
+      img = imgs[imageNums[i]] // smth else
+
+      for(let i = 0; i < duplications_count; i++) {
+
+        // TODO: duplicated code
+        
+        if (!img?.complete) continue
+
+        const x = sliceWidth * i
+        drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
+
+        if (texts[i]) {
+          ctx.save()
+          drawSegmentLabel(ctx, texts[i], x, sliceWidth, imageOffsetY)
+          ctx.restore()
+        }
+      }
+    }
+    else {
+      img = imgs[imageNums[i]]
+    }
+
     if (!img?.complete) continue
 
     const x = sliceWidth * i
