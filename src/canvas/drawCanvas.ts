@@ -136,21 +136,21 @@ export function drawCanvas(
 
   const imgs = getImages()
   const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
-  const centreal_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 - 1 // 4
+  const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 - 1 // 4
 
   const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
 
   for (let i = 0; i < count_no_dup; i++) {
 
-    let img = null
+    var img = null
 
-    if ( duplications_count > 0 && i = centreal_img_idx ) {
+    if ( duplications_count > 0 && i = central_img_idx ) {
       img = imgs[imageNums[i]] // smth else
 
       for(let i = 0; i < duplications_count; i++) {
 
         // TODO: duplicated code
-        
+
         if (!img?.complete) continue
 
         const x = sliceWidth * i
