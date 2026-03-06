@@ -46,6 +46,7 @@ function drawSegmentImage(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
   x: number,
+  x_shift: number,
   sliceWidth: number,
   imageOffsetY: number
 ): void {
@@ -55,7 +56,7 @@ function drawSegmentImage(
   ctx.clip()
   ctx.drawImage(
     img,
-    10,
+    x_shift,
     0,
     img.naturalWidth,
     img.naturalHeight,
@@ -159,7 +160,8 @@ export function drawCanvas(
         if (!img?.complete) continue // ???
 
         const x = sliceWidth * fair_i
-        drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
+
+        drawSegmentImage(ctx, img, x, x, sliceWidth, imageOffsetY)
 
         if (texts[fair_i]) {
           ctx.save()
@@ -174,7 +176,7 @@ export function drawCanvas(
     if (!img?.complete) continue // ???
 
     const x = sliceWidth * fair_i
-    drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
+    drawSegmentImage(ctx, img, x, 0, sliceWidth, imageOffsetY)
 
     if (texts[fair_i]) {
       ctx.save()
