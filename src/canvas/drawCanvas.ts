@@ -20,21 +20,22 @@ export interface DrawCanvasParams {
  */
 function drawTopTextArea(
   ctx: CanvasRenderingContext2D,
-  topText: string
+  topText: string,
+  width: number
 ): void {
   ctx.fillStyle = 'white'
-  ctx.fillRect(0, 0, CANVAS_WIDTH, TOP_TEXT_AREA_HEIGHT)
+  ctx.fillRect(0, 0, width, TOP_TEXT_AREA_HEIGHT)
 
   ctx.fillStyle = 'black'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
 
   const padding = 20
-  const availableWidth = CANVAS_WIDTH - padding * 2
+  const availableWidth = width - padding * 2
   const fontSize = getFontSizeToFit(ctx, topText, availableWidth)
   ctx.font = `bold ${fontSize}px Arial`
 
-  const textX = CANVAS_WIDTH / 2
+  const textX = width / 2
   const textY = TOP_TEXT_AREA_HEIGHT / 2
   ctx.fillText(topText, textX, textY)
 }
@@ -48,7 +49,8 @@ function drawSegmentImage(
   x: number,
   x_shift: number,
   sliceWidth: number,
-  imageOffsetY: number
+  imageOffsetY: number,
+  width: number
 ): void {
   ctx.save()
   ctx.beginPath()
@@ -62,7 +64,7 @@ function drawSegmentImage(
     img.naturalHeight,
     0,
     imageOffsetY,
-    CANVAS_WIDTH,
+    width,
     CANVAS_HEIGHT
   )
   ctx.restore()
@@ -137,7 +139,7 @@ export function drawCanvas(
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 
   if (hasTopText) {
-    drawTopTextArea(ctx, topText)
+    drawTopTextArea(ctx, topText, canvas.width)
   }
 
 
@@ -159,9 +161,9 @@ export function drawCanvas(
 
         const x = sliceWidth * fair_i
 
-        const x_shift = sliceWidth
+        const x_shift = sliceWidth * (j + 1)
 
-        drawSegmentImage(ctx, img, x, x_shift, sliceWidth, imageOffsetY)
+        drawSegmentImage(ctx, img, x, x_shift, sliceWidth, imageOffsetY, canvas.width)
 
         if (texts[fair_i]) {
           ctx.save()
@@ -176,7 +178,13 @@ export function drawCanvas(
     if (!img?.complete) continue // ???
 
     const x = sliceWidth * fair_i
-    drawSegmentImage(ctx, img, x, 0, sliceWidth, imageOffsetY)
+
+    var x_shift = 0
+
+    //if ( duplications_count > 0 && i > central_img_idx )
+    //  x_shift
+
+    drawSegmentImage(ctx, img, x, x_shift, sliceWidth, imageOffsetY, canvas.width)
 
     if (texts[fair_i]) {
       ctx.save()
