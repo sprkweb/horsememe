@@ -144,7 +144,7 @@ export function drawCanvas(
 
     var img = null
 
-    if ( duplications_count > 0 && i = central_img_idx ) {
+    if ( duplications_count > 0 && i == central_img_idx ) {
       img = imgs[imageNums[i]] // smth else
 
       for(let i = 0; i < duplications_count; i++) {
