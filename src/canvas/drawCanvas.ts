@@ -146,8 +146,10 @@ export function drawCanvas(
 
   var fair_i = 0
 
-  for (let i = 0; i < count_no_dup; i++) {
+  for (let i = 0; i < count; i++) { // count_no_dup
 
+    var img = imgs[imageNums[fair_i]]
+    /*
     var img = null
 
     if ( duplications_count > 0 && i == central_img_idx ) {
@@ -175,6 +177,7 @@ export function drawCanvas(
     else {
       img = imgs[imageNums[i]]
     }
+    */
 
     if (!img?.complete) continue // ???
 
