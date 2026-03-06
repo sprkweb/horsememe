@@ -146,7 +146,7 @@ export function drawCanvas(
 
   var fair_i = 0
 
-  for (let i = 0; i < count; i++) { // count_no_dup
+  for (let i = 0; i < count_no_dup; i++) {
 
     var img = imgs[imageNums[fair_i]]
 
