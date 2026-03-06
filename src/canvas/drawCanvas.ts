@@ -3,7 +3,7 @@ import {
   CANVAS_HEIGHT,
   TOP_TEXT_AREA_HEIGHT,
   DIVIDER_WIDTH,
-  MAX_PARTS_NO_DUPLICATION,
+//  MAX_PARTS_NO_DUPLICATION,
 } from '../constants'
 import { getFontSizeToFit, drawTextWithStroke } from './textUtils'
 
@@ -135,7 +135,7 @@ export function drawCanvas(
 
 
   const imgs = getImages()
-  
+
   //const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
   //const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 // 5
   //const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
