@@ -161,7 +161,9 @@ export function drawCanvas(
 
         const x = sliceWidth * fair_i
 
-        drawSegmentImage(ctx, img, x, x, sliceWidth, imageOffsetY)
+        const x_shift = sliceWidth * i / 2
+
+        drawSegmentImage(ctx, img, x, x_shift, sliceWidth, imageOffsetY)
 
         if (texts[fair_i]) {
           ctx.save()
