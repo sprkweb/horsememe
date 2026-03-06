@@ -117,14 +117,20 @@ export function drawCanvas(
 
   const { imageNums, texts, topText, showDividers, getImages } = params
   const count = imageNums.length
-  const sliceWidth = CANVAS_WIDTH / count
+
+  const duplications_count  = count - MAX_PARTS_NO_DUPLICATION
+  const central_img_idx     = MAX_PARTS_NO_DUPLICATION / 2 // original part to duplicate
+  const count_no_dup        = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
+
+  const sliceWidth = CANVAS_WIDTH / count_no_dup           // const after MAX_PARTS_NO_DUPLICATION (10)
+
   const hasTopText = topText.trim().length > 0
   const totalHeight = hasTopText
     ? CANVAS_HEIGHT + TOP_TEXT_AREA_HEIGHT
     : CANVAS_HEIGHT
   const imageOffsetY = hasTopText ? TOP_TEXT_AREA_HEIGHT : 0
 
-  canvas.width = CANVAS_WIDTH
+  canvas.width = duplications_count > 0 ? CANVAS_WIDTH + sliceWidth * duplications_count : CANVAS_WIDTH
   canvas.height = totalHeight
 
   ctx.fillStyle = 'white'
@@ -136,14 +142,6 @@ export function drawCanvas(
 
 
   const imgs = getImages()
-
-  const duplications_count  = count - MAX_PARTS_NO_DUPLICATION // 10
-  const central_img_idx     = MAX_PARTS_NO_DUPLICATION / 2 // 5
-  const count_no_dup        = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
-
-  // imageNums.length (11) - 10 = 1
-  // 5
-  // 
 
   var fair_i = 0
 
