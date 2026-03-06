@@ -161,7 +161,8 @@ export function drawCanvas(
 
         const x = sliceWidth * fair_i
 
-        const x_shift = sliceWidth * (duplications_count - j - 1)
+        //const x_shift = sliceWidth * (duplications_count - j - 1)
+        const x_shift = 0
 
         drawSegmentImage(ctx, img, x, x_shift, sliceWidth, imageOffsetY, canvas.width)
 
