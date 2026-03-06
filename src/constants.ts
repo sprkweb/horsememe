@@ -4,7 +4,7 @@ export const TOP_TEXT_AREA_HEIGHT = 100
 export const DIVIDER_WIDTH = 3
 
 export const MIN_PARTS = 1
-//export const MAX_PARTS_NO_DUPLICATION = 10
+export const MAX_PARTS_NO_DUPLICATION = 10
 export const MAX_PARTS = 1000
 
 export const MIN_RATING = 1

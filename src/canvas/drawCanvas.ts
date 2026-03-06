@@ -3,7 +3,7 @@ import {
   CANVAS_HEIGHT,
   TOP_TEXT_AREA_HEIGHT,
   DIVIDER_WIDTH,
-//  MAX_PARTS_NO_DUPLICATION,
+  MAX_PARTS_NO_DUPLICATION,
 } from '../constants'
 import { getFontSizeToFit, drawTextWithStroke } from './textUtils'
 
@@ -55,7 +55,7 @@ function drawSegmentImage(
   ctx.clip()
   ctx.drawImage(
     img,
-    0,
+    10,
     0,
     img.naturalWidth,
     img.naturalHeight,
@@ -136,9 +136,9 @@ export function drawCanvas(
 
   const imgs = getImages()
 
-  //const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
-  //const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 // 5
-  //const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
+  const duplications_count  = count - MAX_PARTS_NO_DUPLICATION // 10
+  const central_img_idx     = MAX_PARTS_NO_DUPLICATION / 2 // 5
+  const count_no_dup        = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
 
   // imageNums.length (11) - 10 = 1
   // 5
@@ -149,12 +149,8 @@ export function drawCanvas(
   for (let i = 0; i < count; i++) { // count_no_dup
 
     var img = imgs[imageNums[fair_i]]
-    /*
-    var img = null
 
     if ( duplications_count > 0 && i == central_img_idx ) {
-
-      img = imgs[imageNums[i]] // smth else
 
       for (let j = 0; j < duplications_count; j++) {
 
@@ -174,10 +170,6 @@ export function drawCanvas(
         fair_i++
       }
     }
-    else {
-      img = imgs[imageNums[i]]
-    }
-    */
 
     if (!img?.complete) continue // ???
 
