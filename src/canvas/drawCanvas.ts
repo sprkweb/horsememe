@@ -161,7 +161,7 @@ export function drawCanvas(
 
         const x = sliceWidth * fair_i
 
-        const x_shift = sliceWidth * i / 2
+        const x_shift = CANVAS_WIDTH / 2
 
         drawSegmentImage(ctx, img, x, x_shift, sliceWidth, imageOffsetY)
 
