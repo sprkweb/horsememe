@@ -18,7 +18,7 @@ export function usePreloadImages(): {
       const img = new Image()
       img.onload = () => setImagesVersion((v) => v + 1)
       if (imgs.length > MAX_PARTS_NO_DUPLICATION) {
-        img.src = `${IMAGE_BASE_PATH}/11.png`
+        img.src = `${IMAGE_BASE_PATH}/11.png` // not working
       } else {
         img.src = `${IMAGE_BASE_PATH}/${i}.png`
       }
