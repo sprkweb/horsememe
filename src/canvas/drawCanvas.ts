@@ -136,47 +136,58 @@ export function drawCanvas(
 
   const imgs = getImages()
   const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
-  const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 - 1 // 4
+  const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 // 5
 
   const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
+
+  // imageNums.length (11) - 10 = 1
+  // 5
+  // 
+
+  var fair_i = 0
 
   for (let i = 0; i < count_no_dup; i++) {
 
     var img = null
 
     if ( duplications_count > 0 && i == central_img_idx ) {
+
       img = imgs[imageNums[i]] // smth else
 
-      for (let i = 0; i < duplications_count; i++) {
+      for (let j = 0; j < duplications_count; j++) {
 
         // TODO: duplicated code
 
-        //if (!img?.complete) continue
+        if (!img?.complete) continue // ???
 
-        const x = sliceWidth * i
+        const x = sliceWidth * fair_i
         drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
 
-        if (texts[i]) {
+        if (texts[fair_i]) {
           ctx.save()
-          drawSegmentLabel(ctx, texts[i], x, sliceWidth, imageOffsetY)
+          drawSegmentLabel(ctx, texts[fair_i], x, sliceWidth, imageOffsetY)
           ctx.restore()
         }
+
+        fair_i++
       }
     }
     else {
       img = imgs[imageNums[i]]
     }
 
-    //if (!img?.complete) continue
+    if (!img?.complete) continue // ???
 
-    const x = sliceWidth * i
+    const x = sliceWidth * fair_i
     drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
 
-    if (texts[i]) {
+    if (texts[fair_i]) {
       ctx.save()
-      drawSegmentLabel(ctx, texts[i], x, sliceWidth, imageOffsetY)
+      drawSegmentLabel(ctx, texts[fair_i], x, sliceWidth, imageOffsetY)
       ctx.restore()
     }
+
+    fair_i++
   }
 
   if (showDividers && count > 1) {
