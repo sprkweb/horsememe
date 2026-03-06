@@ -135,10 +135,10 @@ export function drawCanvas(
 
 
   const imgs = getImages()
-  const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
-  const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 // 5
-
-  const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
+  
+  //const duplications_count = count - MAX_PARTS_NO_DUPLICATION // 10
+  //const central_img_idx   = MAX_PARTS_NO_DUPLICATION / 2 // 5
+  //const count_no_dup = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
 
   // imageNums.length (11) - 10 = 1
   // 5
