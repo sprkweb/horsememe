@@ -120,7 +120,7 @@ export function drawCanvas(
 
   const duplications_count  = count - MAX_PARTS_NO_DUPLICATION
   const central_img_idx     = MAX_PARTS_NO_DUPLICATION / 2 // original part to duplicate
-  const count_no_dup        = duplications_count ? MAX_PARTS_NO_DUPLICATION : count
+  const count_no_dup        = duplications_count > 0 ? MAX_PARTS_NO_DUPLICATION : count
 
   const sliceWidth = CANVAS_WIDTH / count_no_dup           // const after MAX_PARTS_NO_DUPLICATION (10)
 
@@ -134,7 +134,7 @@ export function drawCanvas(
   canvas.height = totalHeight
 
   ctx.fillStyle = 'white'
-  ctx.fillRect(0, 0, CANVAS_WIDTH, totalHeight)
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
 
   if (hasTopText) {
     drawTopTextArea(ctx, topText)
