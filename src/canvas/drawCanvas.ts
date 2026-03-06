@@ -23,7 +23,7 @@ function drawTopTextArea(
   topText: string,
   width: number
 ): void {
-  ctx.fillStyle = 'white'
+  ctx.fillStyle = 'grey'
   ctx.fillRect(0, 0, width, TOP_TEXT_AREA_HEIGHT)
 
   ctx.fillStyle = 'black'
@@ -135,7 +135,7 @@ export function drawCanvas(
   canvas.width = duplications_count > 0 ? CANVAS_WIDTH + sliceWidth * duplications_count : CANVAS_WIDTH
   canvas.height = totalHeight
 
-  ctx.fillStyle = 'white'
+  ctx.fillStyle = 'grey'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 
   if (hasTopText) {
