@@ -147,11 +147,11 @@ export function drawCanvas(
     if ( duplications_count > 0 && i == central_img_idx ) {
       img = imgs[imageNums[i]] // smth else
 
-      for(let i = 0; i < duplications_count; i++) {
+      for (let i = 0; i < duplications_count; i++) {
 
         // TODO: duplicated code
 
-        if (!img?.complete) continue
+        //if (!img?.complete) continue
 
         const x = sliceWidth * i
         drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
@@ -167,7 +167,7 @@ export function drawCanvas(
       img = imgs[imageNums[i]]
     }
 
-    if (!img?.complete) continue
+    //if (!img?.complete) continue
 
     const x = sliceWidth * i
     drawSegmentImage(ctx, img, x, sliceWidth, imageOffsetY)
