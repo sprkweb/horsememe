@@ -121,7 +121,8 @@ function App() {
       <div className="ratings">
         {imageNums.map((num, index) => (
           <div className="ratingsPart" key={index}>
-            <label>Season {index + 1}:</label>
+            <label style={{display: 'inline-block', whiteSpace: 'nowrap'}}>Season {index + 1}:</label>
+            <br />
             <input
               type="number"
               min={MIN_RATING}
@@ -139,11 +140,9 @@ function App() {
           </div>
         ))}
       </div>
-
       <div className="horseImage">
         <canvas ref={canvasRef} />
       </div>
-
       <div className="footer">
         <label className="checkboxLabel">
             <input
